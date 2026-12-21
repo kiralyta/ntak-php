@@ -27,7 +27,7 @@ class NTAKOrderItem
      * @param Carbon          $when
      * @param bool            $isDrs
      * @param bool            $bypassServiceFee
-     * @param int|null        $discount Item level discount (%). Null means the order level discount applies.
+     * @param float|null      $discount Item level discount (%), with decimals (22.48). Null means the order level discount applies.
      *
      * @return void
      */
@@ -43,7 +43,7 @@ class NTAKOrderItem
         public readonly Carbon          $when,
         public readonly bool            $isDrs = false,
         public readonly bool            $bypassServiceFee = false,
-        public readonly ?int            $discount = null
+        public readonly ?float          $discount = null
     ) {
         $this->drsSum = $isDrs
             ? $this->quantity * NTAK::drsAmount
@@ -56,9 +56,9 @@ class NTAKOrderItem
      * An item level discount overrides the order level one. Null means the item inherits whatever rate the order carries.
      *
      * @param  int $orderDiscount
-     * @return int
+     * @return float
      */
-    public function effectiveDiscount(int $orderDiscount = 0): int
+    public function effectiveDiscount(int $orderDiscount = 0): float
     {
         return $this->discount ?? $orderDiscount;
     }

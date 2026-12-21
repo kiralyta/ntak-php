@@ -191,6 +191,7 @@ The rules:
 - The item level `discount` **overrides** the order level one, the two do **not** stack.
 - `discount: null` (the default) means the item inherits the order level rate.
 - An explicit `discount: 0` means full price, even when the order is discounted.
+- The item level `discount` may have decimals (`discount: 22.48`, e.g. to sell an item for an exact price), the order level one is a whole number.
 - Item discounts alone are enough to produce `KEDVEZMENY` line items, the order level `discount` may stay `0`.
 - Discounts are still grouped by VAT and rounded per VAT group, as before. Each item's discount is computed as the delta of its rounded original and its rounded discounted sum, so the built order items always add up to the amount the guest pays.
 - DRS deposits follow the discount of the item they belong to. An item with `isDrs: true` and `discount: 50` gets both its base price and its deposit discounted by 50%, the deposit half landing in the `E_0` VAT group.
